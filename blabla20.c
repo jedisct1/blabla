@@ -219,6 +219,8 @@ crypto_stream_xblabla20_xor(
     uint8_t subnonce[crypto_stream_blabla20_NONCEBYTES];
 
     crypto_stream_hblabla20(subkey, nonce, key);
+    memset(subnonce, 0, 8);
+    memcpy(subnonce + 8, &nonce[16], 8);
 
     return crypto_stream_blabla20_xor(c, m, len, subnonce, subkey);
 }
